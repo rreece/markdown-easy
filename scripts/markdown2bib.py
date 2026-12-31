@@ -142,6 +142,9 @@ def main():
         ## count the articles, books, ...
         for k in keys:
             ctype, citation, bibtex = results[k]
+            if citation is None:
+                errors.append(k)
+                continue
             low_citation = citation.lower()
             if not low_citation in lowallcitations:
                 lowallcitations.append(low_citation)
